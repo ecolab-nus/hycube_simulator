@@ -162,6 +162,7 @@ int CGRA::configCGRA(std::string CMEMFileName,int xdim, int ydim) {
 		}
 	    std::getline(cmemfile,line);
 	}
+	return 0;
 }
 
 int CGRA::parseDMEM(std::string DMEMFileName) {
@@ -194,6 +195,7 @@ int CGRA::parseDMEM(std::string DMEMFileName) {
 
 		dmem[(DataType)atoi(addr.c_str())]=atoi(pre.c_str());
 	}
+	return 0;
 }
 
 int CGRA::parseDMEM(std::string DMEMFileName,std::string memallocFileName) {
@@ -259,6 +261,7 @@ int CGRA::parseDMEM(std::string DMEMFileName,std::string memallocFileName) {
 	for (int i = 0; i < 4096; ++i) {
 		LOG(SIMULATOR) << i << "," << (int)dmem[i] << "\n";
 	}
+	return 0;
 }
 
 //dmem is byte addressable memory, base_addr is the byte address
@@ -311,6 +314,7 @@ int CGRA::executeCycle(int kII) {
 			CGRATiles[y][x]->updatePC();
 		}
 	}
+	return 0;
 }
 
 void CGRA::dumpStat(){
